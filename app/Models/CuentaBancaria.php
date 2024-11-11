@@ -9,7 +9,7 @@ class CuentaBancaria extends Model
 {
     use SoftDeletes;
     protected $table = 'cuentas_bancarias';
-    protected $fillable = ['nombre', 'saldo', 'tipo_cuenta_id', 'banco_id', 'creado_por'];
+    protected $fillable = ['numero_cuenta', 'saldo', 'tipo_cuenta_id', 'banco_id', 'creado_por'];
     protected $hidden = ['created_at', 'updated_at', 'deleted_at'];
 
     public function tipoCuenta()

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->decimal('saldo', 10, 2);
             $table->unsignedBigInteger('tipo_cuenta_id');
             $table->unsignedBigInteger('banco_id');
-            $table->string('creado_por');
+            $table->unsignedBigInteger('creado_por')->nullable();
             $table->timestamps();
             $table->softDeletes('deleted_at', 0);
             $table->foreign('tipo_cuenta_id')->references('id')->on('tipos_cuentas');

@@ -18,6 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('flujo_caja_diario_id')->nullable();
             $table->decimal('monto', 10, 2);
             $table->string('descripcion');
+            $table->boolean('estado')->default(1);
             $table->unsignedBigInteger('creado_por');
             $table->timestamps();
             $table->softDeletes('deleted_at', 0);

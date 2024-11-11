@@ -18,10 +18,10 @@ Route::get('/user', function (Request $request) {
 Route::group(['as' => 'api.'], function() {
     Orion::resource('/categorias', CategoriaController::class);
     Orion::resource('/bancos', BancoController::class);
-    Orion::resource('/tipos_cuentas', TipoCuentaController::class);
-    Orion::resource('/tipos_flujos', TipoFlujoController::class);
-    Orion::resource('/cuentas_bancarias', CuentaBancariaController::class);
+    Orion::resource('/tipo-cuentas', TipoCuentaController::class);
+    Orion::resource('/tipos-flujos', TipoFlujoController::class);
+    Orion::resource('/cuentas-bancarias', CuentaBancariaController::class);
     Orion::resource('/operaciones', OperacionController::class);
-    Orion::resource('/flujos_caja_diarios', FlujoCajaDiarioController::class);
+    Orion::resource('/flujos-caja-diarios', FlujoCajaDiarioController::class);
 });
 
