@@ -3,17 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TipoCuenta extends Model
 {
     use SoftDeletes;
-    protected $table = 'tipos_cuentas';
-    protected $fillable = ['nombre', 'creado_por'];
-    protected $hidden = ['created_at', 'updated_at', 'deleted_at'];
+    protected $table = 'tipo_cuentas';
+    protected $fillable = [
+        'nombre', 
+        'descripcion',
+    ];
 
-    public function cuentasBancarias()
+    public function cuentas():HasMany
     {
-        return $this->hasMany(CuentaBancaria::class);
+        return $this->hasMany(Cuenta::class);
     }
 }

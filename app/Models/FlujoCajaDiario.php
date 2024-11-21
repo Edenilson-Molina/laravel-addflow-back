@@ -3,16 +3,23 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class FlujoCajaDiario extends Model
 {
     use SoftDeletes;
     protected $table = 'flujos_caja_diarios';
-    protected $fillable = ['saldo_inicial', 'saldo_final', 'creado_por'];
+    protected $fillable = [
+        'ingresos_totales',
+        'egresos_totales',
+        'saldo_inicial', 
+        'saldo_final', 
+        'nota',
+    ];
 
-    public function operaciones()
+    public function transacciones():HasMany
     {
-        return $this->hasMany(Operacion::class);
+        return $this->hasMany(Transaccion::class);
     }
 }

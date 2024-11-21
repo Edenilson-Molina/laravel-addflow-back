@@ -11,17 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('cuentas_bancarias', function (Blueprint $table) {
+        Schema::create('cuentas', function (Blueprint $table) {
             $table->id();
-            $table->string('numero_cuenta');
-            $table->decimal('saldo', 10, 2);
+            $table->string('nombre');
             $table->unsignedBigInteger('tipo_cuenta_id');
-            $table->unsignedBigInteger('banco_id');
-            $table->unsignedBigInteger('creado_por')->nullable();
+            $table->unsignedBigInteger('banco_id')->nullable();
+            $table->string('numero_cuenta')->nullable();
+            $table->decimal('saldo_inicial', 10, 2);
+            $table->unsignedBigInteger('created_by')->nullable();
             $table->timestamps();
             $table->softDeletes('deleted_at', 0);
-            $table->foreign('tipo_cuenta_id')->references('id')->on('tipos_cuentas');
+
+            $table->foreign('tipo_cuenta_id')->references('id')->on('tipo_cuentas');
             $table->foreign('banco_id')->references('id')->on('bancos');
+            $table->foreign('created_by')->references('id')->on('users');
         });
     }
 
@@ -30,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('cuentas_bancarias');
+        Schema::dropIfExists('cuentas');
     }
 };

@@ -8,16 +8,19 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     * nombre: Banco o efectivo
      */
     public function up(): void
     {
-        Schema::create('tipos_flujos', function (Blueprint $table) {
+        Schema::create('tipo_cuentas', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
             $table->string('descripcion')->nullable();
-            $table->unsignedBigInteger('creado_por')->nullable();
+            $table->unsignedBigInteger('created_by');
             $table->timestamps();
             $table->softDeletes('deleted_at', 0);
+
+            $table->foreign('created_by')->references('id')->on('users');
         });
     }
 
@@ -26,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('tipos_flujos');
+        Schema::dropIfExists('tipo_cuentas');
     }
 };

@@ -3,25 +3,24 @@
 use Illuminate\Http\Request;
 use Orion\Facades\Orion;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\CategoriaController;
-use App\Http\Controllers\BancoController;
-use App\Http\Controllers\CuentaBancariaController;
-use App\Http\Controllers\FlujoCajaDiarioController;
-use App\Http\Controllers\OperacionController;
-use App\Http\Controllers\TipoCuentaController;
-use App\Http\Controllers\TipoFlujoController;
 
-Route::get('/user', function (Request $request) {
-    return '$request->user()';
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\TipoCuentaController;
+use App\Http\Controllers\Api\BancoController;
+use App\Http\Controllers\Api\CuentaController;
+use App\Http\Controllers\Api\CategoriaController;
+use App\Http\Controllers\Api\TransaccionController;
+use App\Http\Controllers\Api\FlujoCajaDiarioController;
+
+// Rutas publicas
+Route::post('login', [AuthController::class, 'login'])->name('login');
+
+// Rutas protegidas
+Route::middleware('auth:sanctum')->group(function() {
+    Orion::resource('tipo-cuentas', TipoCuentaController::class);
+    Orion::resource('bancos', BancoController::class);
+    Orion::resource('cuentas', CuentaController::class);
+    Orion::resource('categorias', CategoriaController::class);
+    Orion::resource('transacciones', TransaccionController::class);
+    Orion::resource('flujos-caja-dia', FlujoCajaDiarioController::class);
 });
-
-Route::group(['as' => 'api.'], function() {
-    Orion::resource('/categorias', CategoriaController::class);
-    Orion::resource('/bancos', BancoController::class);
-    Orion::resource('/tipo-cuentas', TipoCuentaController::class);
-    Orion::resource('/tipos-flujos', TipoFlujoController::class);
-    Orion::resource('/cuentas-bancarias', CuentaBancariaController::class);
-    Orion::resource('/operaciones', OperacionController::class);
-    Orion::resource('/flujos-caja-diarios', FlujoCajaDiarioController::class);
-});
-

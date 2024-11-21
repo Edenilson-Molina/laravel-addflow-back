@@ -11,18 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('operaciones', function (Blueprint $table) {
+        Schema::create('transacciones', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('cuenta_bancaria_id');
+            $table->string('descripcion')->nullable();
+            $table->decimal('monto', 10, 2);
+            $table->unsignedBigInteger('cuenta_id');
             $table->unsignedBigInteger('categoria_id');
             $table->unsignedBigInteger('flujo_caja_diario_id')->nullable();
-            $table->decimal('monto', 10, 2);
-            $table->string('descripcion');
+            $table->string('remitido_a');
             $table->boolean('estado')->default(1);
-            $table->unsignedBigInteger('creado_por');
+            $table->string('comprobante')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
             $table->timestamps();
             $table->softDeletes('deleted_at', 0);
-            $table->foreign('cuenta_bancaria_id')->references('id')->on('cuentas_bancarias');
+
+            $table->foreign('cuenta_id')->references('id')->on('cuentas');
             $table->foreign('categoria_id')->references('id')->on('categorias');
             $table->foreign('flujo_caja_diario_id')->references('id')->on('flujos_caja_diarios');
         });
@@ -33,6 +36,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('operaciones');
+        Schema::dropIfExists('transacciones');
     }
 };

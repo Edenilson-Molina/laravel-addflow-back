@@ -13,11 +13,16 @@ return new class extends Migration
     {
         Schema::create('flujos_caja_diarios', function (Blueprint $table) {
             $table->id();
+            $table->decimal('ingresos_totales', 10, 2);
+            $table->decimal('egresos_totales', 10, 2);
             $table->decimal('saldo_inicial', 10, 2);
             $table->decimal('saldo_final', 10, 2);
-            $table->unsignedBigInteger('creado_por');
+            $table->string('nota')->nullable();
+            $table->unsignedBigInteger('created_by');
             $table->timestamps();
             $table->softDeletes('deleted_at', 0);
+
+            $table->foreign('created_by')->references('id')->on('users');
         });
     }
 

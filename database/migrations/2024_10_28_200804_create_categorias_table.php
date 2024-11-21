@@ -13,13 +13,15 @@ return new class extends Migration
     {
         Schema::create('categorias', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('tipo_flujo_id');
             $table->string('nombre');
             $table->string('descripcion')->nullable();
-            $table->unsignedBigInteger('creado_por')->nullable();
+            $table->boolean('estado')->default(1);
+            $table->boolean('es_entrada')->default(1);
+            $table->unsignedBigInteger('created_by');
             $table->timestamps();
             $table->softDeletes('deleted_at', 0);
-            $table->foreign('tipo_flujo_id')->references('id')->on('tipos_flujos')->onDelete('restrict');
+
+            $table->foreign('created_by')->references('id')->on('users');
         });
     }
 

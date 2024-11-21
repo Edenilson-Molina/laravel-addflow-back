@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
 use App\Models\FlujoCajaDiario;
 use Orion\Http\Controllers\Controller;
@@ -13,6 +13,6 @@ class FlujoCajaDiarioController extends Controller
 
     public function alwaysIncludes(): array
     {
-        return ['operaciones'];
+        return ['transacciones'];
     }
 }

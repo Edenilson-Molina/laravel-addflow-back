@@ -10,14 +10,38 @@ class CategoriaSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     */
+    */
     public function run(): void
     {
         $categorias = [
-            ['tipo_flujo_id' => 1, 'nombre' => 'Ingresos por ventas', 'descripcion' => 'Ingresos obtenidos por ventas', 'creado_por' => 0],
-            ['tipo_flujo_id' => 1, 'nombre' => 'Ingresos por servicios', 'descripcion' => 'Ingresos obtenidos por servicios', 'creado_por' => 0],
-            ['tipo_flujo_id' => 2, 'nombre' => 'Gastos de personal', 'descripcion' => 'Gastos en personal', 'creado_por' => 0],
-            ['tipo_flujo_id' => 2, 'nombre' => 'Gastos de servicios', 'descripcion' => 'Gastos en servicios', 'creado_por' => 0],
+            [
+                'nombre' => 'Luz y agua',
+                'descripcion' => 'Gastos de luz y agua',
+                'estado' => 1,
+                'es_entrada' => 0,
+                'created_by' => 1
+            ],
+            [
+                'nombre' => 'Papeleria y utiles',
+                'descripcion' => 'Gastos de papeleria y utiles',
+                'estado' => 1,
+                'es_entrada' => 0,
+                'created_by' => 1
+            ],
+            [
+                'nombre' => 'Alquiler',
+                'descripcion' => 'Gastos de alquiler',
+                'estado' => 1,
+                'es_entrada' => 0,
+                'created_by' => 1
+            ],
+            [
+                'nombre' => 'Ventas',
+                'descripcion' => 'Ingresos por ventas',
+                'estado' => 1,
+                'es_entrada' => 1,
+                'created_by' => 1
+            ]
         ];
 
         foreach ($categorias as $categoria) {

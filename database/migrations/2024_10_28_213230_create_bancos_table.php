@@ -15,9 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string('nombre');
             $table->string('descripcion')->nullable();
-            $table->unsignedBigInteger('creado_por')->nullable();
+            $table->unsignedBigInteger('created_by');
             $table->timestamps();
             $table->softDeletes('deleted_at', 0);
+
+            $table->foreign('created_by')->references('id')->on('users');
         });
     }
 

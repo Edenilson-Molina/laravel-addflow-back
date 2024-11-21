@@ -14,11 +14,26 @@ class BancoSeeder extends Seeder
     public function run(): void
     {
         $bancos = [
-            ['nombre' => 'Banco de Bogotá', 'creado_por' => 0],
-            ['nombre' => 'Banco de Occidente', 'creado_por' => 0],
-            ['nombre' => 'Banco de la República', 'creado_por' => 0],
-            ['nombre' => 'Banco de la Nación', 'creado_por' => 0],
-            ['nombre' => 'Banco de la República Oriental del Uruguay', 'creado_por' => 0],
+            [
+                'nombre' => 'Banco Agricola', 
+                'created_by' => 1
+            ],
+            [
+                'nombre' => 'Banco Davivienda', 
+                'created_by' => 1
+            ],
+            [
+                'nombre' => 'Banco Promerica', 
+                'created_by' => 1
+            ],
+            [
+                'nombre' => 'Banco Cuscatlan', 
+                'created_by' => 1
+            ],
+            [
+                'nombre' => 'Banco de America Central', 
+                'created_by' => 1
+            ],
         ];
 
         foreach ($bancos as $banco) {
