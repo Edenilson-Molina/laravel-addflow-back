@@ -16,7 +16,7 @@ class TransaccionController extends Controller
         return ['cuenta', 'categoria'];
     }
 
-    public function filterableBy() : array
+    public function filterableBy(): array
     {
         return ['created_at'];
     }

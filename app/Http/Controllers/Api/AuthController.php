@@ -19,17 +19,17 @@ class AuthController extends Controller
         ]);
 
         $user = User::where('email', request('email'))->first();
-        
-        if(!$user || !Hash::check(request('password'), $user->password)) {
+
+        if (!$user || !Hash::check(request('password'), $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
+                'email' => ['Las credenciales proporcionadas no son correctas.'],
             ]);
         }
 
         throw_if(
             $user?->deleted_at !== null,
             AuthorizationException::class,
-            'No tiene permiso para acceder al sistema.'
+            'Su cuenta ha sido desactivada. Por favor, contacte al soporte para más información.'
         );
 
         // Generacion de token
@@ -37,7 +37,8 @@ class AuthController extends Controller
         // - Permisos: todos los permisos
         // - Expira en 24 horas
         return response()->json([
-            'token' => $user->createToken('API Token', ['*'], now()->addMinutes(24 * 60))->plainTextToken
+            'token' => $user->createToken('API Token', ['*'], now()->addMinutes(24 * 60))->plainTextToken,
+            'user' => $user,
         ]);
     }
 }

@@ -4,7 +4,7 @@ namespace App\Policies;
 
 use App\Models\User;
 
-class CuentaBancariaPolicy
+class TransaccionPolicy
 {
     /**
      * Create a new policy instance.
