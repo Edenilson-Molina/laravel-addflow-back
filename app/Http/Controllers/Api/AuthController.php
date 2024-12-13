@@ -41,4 +41,10 @@ class AuthController extends Controller
             'user' => $user,
         ]);
     }
+
+    public function logout(): JsonResponse
+    {
+        request()->user()->currentAccessToken()->delete();
+        return response()->json(['message' => 'Sesión cerrada correctamente.']);
+    }
 }

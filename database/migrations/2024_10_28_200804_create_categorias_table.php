@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('nombre');
             $table->string('descripcion')->nullable();
-            $table->boolean('estado')->default(1);
-            $table->boolean('es_entrada')->default(1);
+            $table->boolean('estado')->default(true);
+            $table->boolean('es_entrada')->default(true);
             $table->unsignedBigInteger('created_by');
             $table->timestamps();
             $table->softDeletes('deleted_at', 0);

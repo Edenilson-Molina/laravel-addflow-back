@@ -23,4 +23,8 @@ Route::middleware('auth:sanctum')->group(function() {
     Orion::resource('categorias', CategoriaController::class);
     Orion::resource('transacciones', TransaccionController::class);
     Orion::resource('flujos-caja-dia', FlujoCajaDiarioController::class);
+    Route::get('flujo-caja/saldo-historico', [FlujoCajaDiarioController::class, 'getSaldoHistorico']);
+    Route::post('flujo-caja/saldo-historico/{id}', [FlujoCajaDiarioController::class, 'updateSaldoHistorico']);
+    Route::post('transacciones/total-by-date', [TransaccionController::class, 'getTotalByDate']);
+    Route::get('logout', [AuthController::class, 'logout']);
 });

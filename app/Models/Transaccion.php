@@ -20,6 +20,9 @@ class Transaccion extends Model
         'comprobante',
     ];
     
+    protected $casts = [
+        'estado' => 'boolean',
+    ];
 
     public function cuenta()
     {

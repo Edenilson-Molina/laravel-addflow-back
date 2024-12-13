@@ -19,7 +19,7 @@ return new class extends Migration
             $table->unsignedBigInteger('categoria_id');
             $table->unsignedBigInteger('flujo_caja_diario_id')->nullable();
             $table->string('remitido_a');
-            $table->boolean('estado')->default(1);
+            $table->boolean('estado')->default(true);
             $table->string('comprobante')->nullable();
             $table->unsignedBigInteger('created_by')->nullable();
             $table->timestamps();

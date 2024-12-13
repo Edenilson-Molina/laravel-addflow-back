@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             CuentaSeeder::class,
             CategoriaSeeder::class,
             TransaccionSeeder::class,
+            FlujoCajaDiarioSeeder::class,
         ]);
     }
 }

@@ -17,6 +17,11 @@ class Categoria extends Model
         'es_entrada'
     ];
 
+    protected $casts = [
+        'estado' => 'boolean',
+        'es_entrada' => 'boolean'
+    ];
+
     public function operaciones():HasMany
     {
         return $this->hasMany(Transaccion::class);
