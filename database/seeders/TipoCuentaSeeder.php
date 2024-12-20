@@ -15,8 +15,8 @@ class TipoCuentaSeeder extends Seeder
     public function run(): void
     {
         $tiposCuentas = [
-            ['nombre' => 'Banco', 'created_by' => 1],
             ['nombre' => 'Efectivo', 'created_by' => 1],
+            ['nombre' => 'Banco', 'created_by' => 1],
         ];
 
         foreach ($tiposCuentas as $tipoCuenta) {

@@ -20,6 +20,7 @@ class FlujoCajaDiarioSeeder extends Seeder
             'saldo_final' => 0,
             'nota' => 'Saldo historico',
             'created_by' => 1,
+            'created_at' => now()->subDay(),
         ]);
     }
 }

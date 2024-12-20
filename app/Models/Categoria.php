@@ -14,7 +14,8 @@ class Categoria extends Model
         'nombre', 
         'descripcion', 
         'estado',
-        'es_entrada'
+        'es_entrada',
+        'created_by',
     ];
 
     protected $casts = [

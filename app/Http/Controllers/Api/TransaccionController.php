@@ -21,7 +21,10 @@ class TransaccionController extends Controller
 
     public function filterableBy(): array
     {
-        return ['created_at'];
+        return [
+            'categoria_id',
+            'created_at',
+        ];
     }
 
     public function getTotalByDate(Request $request)
