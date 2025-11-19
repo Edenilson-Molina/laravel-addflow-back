@@ -1,6 +1,4 @@
 <?php
-
-use Illuminate\Http\Request;
 use Orion\Facades\Orion;
 use Illuminate\Support\Facades\Route;
 
