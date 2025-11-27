@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
                 'name' => 'Admin',
                 'email' => 'admin@admin.com',
                 'email_verified_at' => now(),
-                'password' => Hash::make('admin'),
+                'password' => Hash::make('admin123'),
             ]);
 
             $user->assignRole(RolesEnum::ROL_ADMIN);
